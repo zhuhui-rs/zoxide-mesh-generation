@@ -33,4 +33,21 @@ cargo llvm-cov --workspace --all-targets --summary-only
 
 Line coverage target: >= 98%.
 
-Status: T0 workspace and toolchain setup complete.
+## CLI
+
+```bash
+# Default unit cube 4x4x4 at origin, write mesh.toml
+cargo run -p mesh-gen -- --output mesh.toml
+
+# Explicit box/cells
+cargo run -p mesh-gen -- --nx 2 --ny 2 --nz 2 --lx 1 --ly 1 --lz 1 --output mesh.toml
+
+# Uniform cell count shorthand
+cargo run -p mesh-gen -- --n 3 --ox 1 --oy -2 --oz 0.5 --output mesh.toml
+```
+
+- `--output <path>` is required.
+- `--n N` sets all three cell counts; it cannot be combined with `--nx`/`--ny`/`--nz`.
+- Defaults: origin `(0,0,0)`, lengths `(1,1,1)`, cells `(4,4,4)`.
+
+Status: T5 regular hex mesh generator, TOML reader/writer, and CLI export complete.

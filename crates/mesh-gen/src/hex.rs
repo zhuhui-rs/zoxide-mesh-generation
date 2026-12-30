@@ -1,6 +1,7 @@
 //! Parameters and regular hexahedral mesh generation.
 
 use mesh_core::{BoundaryPatch, MeshData, NodeCoords};
+use std::fmt;
 
 const ORIGIN_NAMES: [&str; 3] = ["origin[0]", "origin[1]", "origin[2]"];
 const LENGTH_NAMES: [&str; 3] = ["lengths[0]", "lengths[1]", "lengths[2]"];
@@ -44,6 +45,18 @@ pub enum GenError {
     NonPositiveLength { axis: usize, value: f64 },
     /// A coordinate or length parameter is NaN or infinite.
     NonFiniteParameter { name: &'static str },
+}
+
+impl fmt::Display for GenError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::ZeroCells { axis } => write!(f, "zero cells on axis {axis}"),
+            Self::NonPositiveLength { axis, value } => {
+                write!(f, "non-positive length on axis {axis}: {value}")
+            }
+            Self::NonFiniteParameter { name } => write!(f, "non-finite parameter: {name}"),
+        }
+    }
 }
 
 fn validate_params(params: &HexParams) -> Result<(), GenError> {

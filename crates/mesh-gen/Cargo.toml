@@ -9,3 +9,4 @@ workspace = true
 
 [dependencies]
 mesh-core = { path = "../mesh-core" }
+mesh-toml = { path = "../mesh-toml" }

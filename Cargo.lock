@@ -33,6 +33,7 @@ name = "mesh-gen"
 version = "0.1.0"
 dependencies = [
  "mesh-core",
+ "mesh-toml",
 ]
 
 [[package]]
