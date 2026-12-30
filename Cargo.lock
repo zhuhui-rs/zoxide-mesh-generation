@@ -31,6 +31,9 @@ version = "0.1.0"
 [[package]]
 name = "mesh-gen"
 version = "0.1.0"
+dependencies = [
+ "mesh-core",
+]
 
 [[package]]
 name = "mesh-toml"
