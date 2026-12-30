@@ -1,0 +1,8 @@
+[package]
+name = "mesh-toml"
+version.workspace = true
+edition.workspace = true
+publish = false
+
+[lints]
+workspace = true
